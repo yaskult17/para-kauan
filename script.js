@@ -1,5 +1,5 @@
 
-// CONTADOR DA NOSSA HISTÓRIA
+// CONTADOR DA NOSSA HISTÓRIA ♡
 const dataInicio = new Date(2023, 10, 29, 0, 0, 0);
 
 function atualizarContador() {
@@ -28,20 +28,18 @@ atualizarContador();
 setInterval(atualizarContador, 60000);
 
 
-// SURPRESA DE ANIVERSÁRIO
+// SURPRESA DE ANIVERSÁRIO ♡
 const botaoAmor = document.getElementById("botao-amor");
 const surpresa = document.getElementById("surpresa");
 
 if (botaoAmor && surpresa) {
   botaoAmor.addEventListener("click", function() {
-
     if (botaoAmor.disabled) return;
 
     botaoAmor.disabled = true;
     botaoAmor.textContent = "Feliz aniversário, meu gatinho! ♡";
 
     surpresa.classList.add("mostrar");
-
     criarConfetes();
   });
 }
@@ -65,14 +63,12 @@ function criarConfetes() {
 
     document.body.appendChild(confete);
 
-    setTimeout(() => {
-      confete.remove();
-    }, 6000);
+    setTimeout(() => confete.remove(), 6000);
   }
 }
 
 
-// MÚSICA APOCALYPSE
+// MÚSICA APOCALYPSE ♡
 const musica = document.getElementById("minhaMusica");
 const botaoMusica = document.getElementById("botaoMusica");
 
@@ -80,10 +76,17 @@ const botaoMusica = document.getElementById("botaoMusica");
 // PLAYLIST ♡
 const botoesPlaylist = document.querySelectorAll(".botao-playlist");
 
+function atualizarBotaoMusica() {
+  if (botaoMusica && musica) {
+    botaoMusica.textContent = musica.paused
+      ? "♫ Tocar nossa música"
+      : "♫ Pausar música";
+  }
+}
+
 function pausarPlaylist() {
   botoesPlaylist.forEach((botao) => {
-    const idAudio = botao.dataset.audio;
-    const audio = document.getElementById(idAudio);
+    const audio = document.getElementById(botao.dataset.audio);
 
     if (audio) {
       audio.pause();
@@ -93,79 +96,90 @@ function pausarPlaylist() {
   });
 }
 
+function atualizarBotoesPlaylist() {
+  botoesPlaylist.forEach((botao) => {
+    const audio = document.getElementById(botao.dataset.audio);
 
-// BOTÃO DA MÚSICA APOCALYPSE
-if (musica && botaoMusica) {
-  botaoMusica.addEventListener("click", async function() {
+    if (!audio) return;
 
-    if (musica.paused) {
-      // Impede duas músicas de tocarem ao mesmo tempo
-      pausarPlaylist();
-
-      try {
-        await musica.play();
-        botaoMusica.textContent = "♫ Pausar música";
-      } catch (erro) {
-        botaoMusica.textContent = "Não foi possível tocar ♡";
-        console.error("Erro ao tocar a música:", erro);
-      }
-
+    if (audio.paused) {
+      botao.textContent = "♫ Tocar música";
+      botao.classList.remove("tocando");
     } else {
-      musica.pause();
-      botaoMusica.textContent = "♫ Tocar nossa música";
+      botao.textContent = "♫ Pausar música";
+      botao.classList.add("tocando");
     }
   });
 }
 
 
-// BOTÕES DAS MÚSICAS DA PLAYLIST
-botoesPlaylist.forEach((botao) => {
+// BOTÃO APOCALYPSE
+if (musica && botaoMusica) {
+  botaoMusica.addEventListener("click", async function() {
 
-  const idAudio = botao.dataset.audio;
-  const audio = document.getElementById(idAudio);
+    if (musica.paused) {
+      pausarPlaylist();
+
+      try {
+        await musica.play();
+      } catch (erro) {
+        console.error("Erro ao tocar Apocalypse:", erro);
+        alert("Não foi possível tocar Apocalypse. Confira o arquivo musica.mp3.");
+      }
+
+    } else {
+      musica.pause();
+    }
+
+    atualizarBotaoMusica();
+  });
+
+  musica.addEventListener("ended", atualizarBotaoMusica);
+  musica.addEventListener("pause", atualizarBotaoMusica);
+  musica.addEventListener("play", atualizarBotaoMusica);
+}
+
+
+// BOTÕES DA PLAYLIST
+botoesPlaylist.forEach((botao) => {
+  const audio = document.getElementById(botao.dataset.audio);
 
   if (!audio) return;
 
   botao.addEventListener("click", async function() {
 
-    // Se essa música já estiver tocando, pausa
+    // Se a música selecionada já estiver tocando, pausa.
     if (!audio.paused) {
       audio.pause();
-      botao.textContent = "♫ Tocar música";
-      botao.classList.remove("tocando");
       return;
     }
 
-    // Pausa todas as outras músicas da playlist
+    // Pausa todas as outras músicas.
     pausarPlaylist();
 
-    // Também pausa Apocalypse, se estiver tocando
+    // Pausa Apocalypse.
     if (musica && !musica.paused) {
       musica.pause();
-      botaoMusica.textContent = "♫ Tocar nossa música";
     }
 
     try {
       await audio.play();
-
-      botao.textContent = "♫ Pausar música";
-      botao.classList.add("tocando");
-
     } catch (erro) {
-      botao.textContent = "Não foi possível tocar ♡";
       console.error("Erro ao tocar música da playlist:", erro);
+      alert("Não foi possível tocar essa música. Confira o arquivo MP3.");
     }
+
+    atualizarBotoesPlaylist();
+    atualizarBotaoMusica();
   });
 
-  // Quando a música terminar, o botão volta ao normal
-  audio.addEventListener("ended", function() {
-    botao.textContent = "♫ Tocar música";
-    botao.classList.remove("tocando");
-  });
+  audio.addEventListener("play", atualizarBotoesPlaylist);
+  audio.addEventListener("pause", atualizarBotoesPlaylist);
+  audio.addEventListener("ended", atualizarBotoesPlaylist);
 });
 
 
-// CORAÇÕES FLUTUANTES
+// CORAÇÕES FLUTUANTES ♡
 function criarFlutuantes() {
   const elemento = document.createElement("span");
 
@@ -178,9 +192,7 @@ function criarFlutuantes() {
 
   document.body.appendChild(elemento);
 
-  setTimeout(() => {
-    elemento.remove();
-  }, 14000);
+  setTimeout(() => elemento.remove(), 14000);
 }
 
 setInterval(criarFlutuantes, 700);
