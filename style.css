@@ -1,0 +1,988 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fff9f4;
+  color: #702b3b;
+  font-family: 'Quicksand', sans-serif;
+}
+
+header {
+  background: #702b3b;
+  color: #fff9f4;
+  padding: 25px 15px;
+  text-align: center;
+}
+
+header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 30px;
+  margin-bottom: 18px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+nav a {
+  color: #fff9f4;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: #e5aebb;
+}
+
+section {
+  padding: 85px 8%;
+  text-align: center;
+}
+
+h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 36px;
+  margin-bottom: 20px;
+  font-weight: normal;
+}
+
+p {
+  line-height: 1.8;
+}
+
+.inicio {
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f3e7d8;
+}
+
+.inicio p {
+  max-width: 480px;
+  margin-bottom: 25px;
+}
+
+.coracao {
+  font-size: 55px;
+  color: #b65d73;
+  margin-bottom: 10px;
+}
+
+.botao {
+  display: inline-block;
+  background: #702b3b;
+  color: #fff9f4;
+  padding: 14px 27px;
+  border: none;
+  border-radius: 30px;
+  text-decoration: none;
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.botao:hover {
+  background: #542633;
+  transform: translateY(-3px);
+}
+
+.contador {
+  background: #fff9f4;
+}
+
+.subtitulo {
+  color: #b16b7d;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+#tempo {
+  display: inline-block;
+  background: #f3e7d8;
+  padding: 22px 30px;
+  border-radius: 15px;
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+.fotos {
+  background: #f3e7d8;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  max-width: 1000px;
+  margin: 35px auto 0;
+}
+
+.polaroid {
+  background: white;
+  padding: 12px 12px 20px;
+  box-shadow: 0 5px 18px #702b3b18;
+  border-radius: 4px;
+  transition: 0.3s;
+}
+
+.polaroid:hover {
+  transform: translateY(-5px) rotate(-1deg);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+}
+
+.polaroid p {
+  margin-top: 13px;
+  font-size: 13px;
+}
+
+.musica {
+  background: #fff9f4;
+}
+
+.musica p:not(.subtitulo) {
+  margin-bottom: 20px;
+}
+
+#minhaMusica {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.botao-musica {
+  background: #702b3b;
+  color: #fff9f4;
+  border: none;
+  border-radius: 50px;
+  padding: 16px 28px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #702b3b30;
+  transition: 0.3s;
+  margin: 15px 0 25px;
+}
+
+.botao-musica:hover {
+  background: #542633;
+  transform: translateY(-3px);
+}
+
+.botao-inicio {
+  margin-top: 10px;
+}
+
+.carta {
+  background: #f3e7d8;
+}
+
+.papel {
+  background: #fffdf9;
+  max-width: 650px;
+  margin: 30px auto 0;
+  padding: 40px;
+  border-radius: 5px;
+  box-shadow: 0 5px 20px #702b3b15;
+  text-align: left;
+}
+
+.papel p {
+  margin-bottom: 18px;
+}
+
+.final {
+  background: #fff9f4;
+}
+
+.final p {
+  margin-bottom: 20px;
+}
+
+#mensagem {
+  color: #b16b7d;
+  font-weight: 700;
+  margin-top: 20px;
+}
+
+footer {
+  background: #702b3b;
+  color: #fff9f4;
+  padding: 25px;
+  text-align: center;
+  font-size: 13px;
+}
+
+/* FOTO FAVORITA */
+
+.foto-favorita {
+  transform: scale(1.04);
+  border: 3px solid #a64d65;
+  box-shadow: 0 8px 30px #702b3b35;
+  position: relative;
+  padding-top: 18px;
+}
+
+.foto-favorita:hover {
+  transform: scale(1.07) rotate(-1deg);
+}
+
+.selo-favorita {
+  display: block;
+  color: #a64d65;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.foto-favorita p {
+  color: #8d304c;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+/* SURPRESA DE ANIVERSÁRIO */
+
+#surpresa {
+  display: none;
+  margin: 35px auto 0;
+  max-width: 750px;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+#surpresa.mostrar {
+  display: block;
+  animation: aparecer 1s ease forwards;
+}
+
+.textao {
+  background: #fffaf8;
+  padding: 30px;
+  margin-top: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px #702b3b18;
+  line-height: 1.9;
+}
+
+.textao h2 {
+  margin-bottom: 20px;
+}
+
+#botao-amor:disabled {
+  opacity: 0.85;
+  cursor: default;
+}
+
+@keyframes aparecer {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* CONFETES */
+
+.confete {
+  position: fixed;
+  top: -20px;
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  z-index: 9999;
+  pointer-events: none;
+  animation: cair linear forwards;
+}
+
+@keyframes cair {
+  to {
+    transform: translate3d(var(--desvio), 110vh, 0) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* CELULAR */
+
+@media (max-width: 650px) {
+  header h1 {
+    font-size: 25px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  section {
+    padding: 65px 6%;
+  }
+
+  h2 {
+    font-size: 29px;
+  }
+
+  .galeria {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .polaroid img {
+    height: 170px;
+  }
+
+  .polaroid p {
+    font-size: 11px;
+  }
+
+  #tempo {
+    font-size: 17px;
+    padding: 18px;
+  }
+
+  .papel {
+    padding: 25px;
+  }
+
+  .textao {
+    padding: 20px;
+  }
+}
+
+/* SEÇÃO DOS CASAIS */
+
+.casais {
+  padding: 90px 7%;
+  background: #fff8f7;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+  background:
+    radial-gradient(circle at 8% 12%, #f5dce4 0 2px, transparent 3px),
+    radial-gradient(circle at 92% 30%, #f5dce4 0 2px, transparent 3px),
+    linear-gradient(180deg, #fff8f7, #fff1f3, #fff8f7);
+}
+
+.titulo-casais {
+  max-width: 750px;
+  margin: 0 auto 55px;
+}
+
+.titulo-casais span {
+  color: #a64d65;
+  letter-spacing: 2px;
+  font-size: 13px;
+}
+
+.titulo-casais h2 {
+  color: #702b3b;
+  font-family: 'DM Serif Display', serif;
+  font-size: 36px;
+  margin: 15px 0;
+}
+
+.titulo-casais p {
+  color: #866b70;
+  line-height: 1.8;
+}
+
+.casal-destaque {
+  max-width: 1000px;
+  margin: 0 auto 65px;
+  padding: 35px;
+  border-radius: 22px;
+  background: white;
+  box-shadow: 0 8px 30px #702b3b18;
+}
+
+.nana-destaque {
+  border: 3px solid #87334b;
+  box-shadow: 0 10px 35px #702b3b30;
+  padding: 45px 35px;
+  position: relative;
+  overflow: visible;
+  background: linear-gradient(145deg, #fffafa, #fce9ed);
+  border: 3px double #a64d65;
+  box-shadow:
+    0 0 0 8px #f6dce3,
+    0 12px 35px #702b3b30;
+}
+
+.etiqueta-casal {
+  display: inline-block;
+  color: #a64d65;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.casal-destaque h2 {
+  color: #702b3b;
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.anime-nome {
+  color: #a64d65;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.fotos-destaque {
+  display: grid;
+  gap: 12px;
+  margin: 20px auto;
+}
+
+.nana-fotos {
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.nana-fotos img {
+  grid-column: span 2;
+  border: 3px solid white;
+  outline: 1px solid #d7a0ae;
+  box-shadow: 0 7px 18px #702b3b25;
+}
+
+.nana-fotos img:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.nana-fotos img:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+
+.rapunzel-destaque {
+  max-width: 850px;
+  border: 2px solid #d8b6dc;
+  background: linear-gradient(145deg, #fffaff, #f7edfa);
+  box-shadow: 0 8px 30px #a77bb522;
+  position: relative;
+}
+
+.rapunzel-fotos {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.fotos-destaque img,
+.fotos-pequenas img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.fotos-destaque img {
+  box-shadow: 0 4px 14px #702b3b20;
+  transition: transform 0.3s ease;
+}
+
+.fotos-destaque img:hover {
+  transform: scale(1.035);
+}
+
+.frase-casal {
+  color: #87334b;
+  font-family: 'DM Serif Display', serif;
+  font-size: 19px;
+  font-style: italic;
+  margin-top: 25px;
+}
+
+.outros-casais {
+  max-width: 1100px;
+  margin: 85px auto 0;
+}
+
+.outros-casais > h2 {
+  color: #702b3b;
+  font-family: 'DM Serif Display', serif;
+  font-size: 30px;
+}
+
+.outros-casais > p {
+  color: #866b70;
+  margin: 10px 0 35px;
+}
+
+.grade-casais {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.cartao-casal {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px #702b3b12;
+  border: 1px solid #f0dce1;
+  transition: transform 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #ffffff, #fff7fa);
+  border: 1px solid #efd3dc;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.cartao-casal:hover {
+  transform: translateY(-7px) rotate(-0.5deg);
+  box-shadow: 0 12px 25px #a64d6525;
+}
+
+.cartao-casal h3 {
+  color: #87334b;
+  font-family: 'DM Serif Display', serif;
+  font-size: 21px;
+}
+
+.cartao-casal > span {
+  display: block;
+  color: #a88b91;
+  font-size: 12px;
+  margin: 6px 0 15px;
+}
+
+.fotos-pequenas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.fotos-pequenas img {
+  border: 2px solid white;
+  box-shadow: 0 3px 12px #702b3b20;
+  transition: transform 0.3s ease;
+}
+
+.fotos-pequenas img:hover {
+  transform: scale(1.04);
+}
+
+.frase-final-casais {
+  color: #87334b;
+  font-family: 'DM Serif Display', serif;
+  font-size: 25px;
+  font-style: italic;
+  margin: 75px auto 0;
+  position: relative;
+  padding: 30px 10px;
+}
+
+/* DECORAÇÕES DOS CASAIS */
+
+.titulo-casais::before {
+  content: "♡  ✿  ♡";
+  display: block;
+  color: #c77d91;
+  font-size: 27px;
+  letter-spacing: 12px;
+  margin-bottom: 18px;
+}
+
+.titulo-casais::after {
+  content: "✧";
+  display: block;
+  color: #c77d91;
+  font-size: 28px;
+  margin-top: 20px;
+}
+
+/* NANA E REN */
+
+.nana-destaque::before {
+  content: "🌹  ♡  🌹";
+  display: block;
+  color: #a64d65;
+  font-size: 29px;
+  margin-bottom: 15px;
+}
+
+.nana-destaque::after {
+  content: "♡  ✧  ♡  ✧  ♡";
+  display: block;
+  color: #a64d65;
+  font-size: 23px;
+  letter-spacing: 8px;
+  margin-top: 25px;
+}
+
+.nana-destaque .etiqueta-casal {
+  background: #87334b;
+  color: white;
+  padding: 9px 20px;
+  border-radius: 30px;
+  letter-spacing: 2px;
+}
+
+.nana-destaque h2 {
+  font-size: 39px;
+  color: #76283e;
+  text-shadow: 1px 2px 5px #dba8b455;
+}
+
+.nana-destaque .frase-casal {
+  font-size: 22px;
+  color: #87334b;
+}
+
+/* RAPUNZEL E JOSÉ */
+
+.rapunzel-destaque::before {
+  content: "🌸  ✨  🌸";
+  display: block;
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.rapunzel-destaque::after {
+  content: "✧  ♡  ✧";
+  display: block;
+  color: #a77bb5;
+  font-size: 24px;
+  margin-top: 20px;
+}
+
+.rapunzel-destaque .etiqueta-casal {
+  color: #94649d;
+}
+
+/* OUTROS CASAIS */
+
+.cartao-casal::before {
+  content: "♡";
+  position: absolute;
+  top: 7px;
+  right: 13px;
+  color: #d99aaa;
+  font-size: 25px;
+}
+
+.cartao-casal::after {
+  content: "✿";
+  position: absolute;
+  bottom: 5px;
+  left: 12px;
+  color: #d99aaa;
+  font-size: 20px;
+  opacity: 0.7;
+}
+
+.frase-final-casais::before {
+  content: "🌷  ♡  🌷";
+  display: block;
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.frase-final-casais::after {
+  content: "♡";
+  display: block;
+  font-size: 35px;
+  margin-top: 12px;
+  color: #c77d91;
+}
+
+/* CELULAR */
+
+@media (max-width: 650px) {
+  .casais {
+    padding: 65px 5%;
+  }
+
+  .titulo-casais h2 {
+    font-size: 29px;
+  }
+
+  .casal-destaque {
+    padding: 25px 15px;
+  }
+
+  .casal-destaque h2 {
+    font-size: 25px;
+  }
+
+  /* NANA E REN: FOTOS GRANDES, UMA POR LINHA */
+  .nana-fotos {
+    grid-template-columns: 1fr;
+  }
+
+  .nana-fotos img,
+  .nana-fotos img:nth-child(4),
+  .nana-fotos img:nth-child(5) {
+    grid-column: auto;
+  }
+
+  /* RAPUNZEL: FOTOS GRANDES, UMA POR LINHA */
+  .rapunzel-fotos {
+    grid-template-columns: 1fr;
+  }
+
+  .grade-casais {
+    grid-template-columns: 1fr;
+  }
+
+  .frase-final-casais {
+    font-size: 21px;
+  }
+
+  .nana-destaque h2 {
+    font-size: 29px;
+  }
+
+  .nana-destaque {
+    box-shadow:
+      0 0 0 4px #f6dce3,
+      0 8px 25px #702b3b25;
+  }
+
+  .titulo-casais::before {
+    font-size: 22px;
+  }
+}
+
+/* CORAÇÕES FLUTUANTES */
+
+.flutuante {
+  position: fixed;
+  bottom: -40px;
+  z-index: 9999;
+  pointer-events: none;
+  user-select: none;
+  color: #c45b78;
+  animation: coracaoSubindo linear forwards;
+}
+
+@keyframes coracaoSubindo {
+  0% {
+    transform: translateY(0) scale(0.7);
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.75;
+    transform: translateY(-20vh) scale(1);
+  }
+
+  50% {
+    opacity: 0.45;
+    transform: translateY(-50vh) scale(0.85);
+  }
+
+  75% {
+    opacity: 0.2;
+    transform: translateY(-80vh) scale(1.1);
+  }
+
+  100% {
+    transform: translateY(-110vh) scale(0.7);
+    opacity: 0;
+  }
+}
+
+/* NOSSA PLAYLIST ♡ */
+
+.playlist {
+  background: linear-gradient(180deg, #fff9f4, #f8e9e9, #fff9f4);
+  position: relative;
+  overflow: hidden;
+}
+
+.playlist h2 {
+  color: #702b3b;
+  font-family: 'DM Serif Display', serif;
+  font-size: 38px;
+  margin-bottom: 18px;
+}
+
+.texto-playlist {
+  max-width: 550px;
+  margin: 0 auto 40px;
+  color: #866b70;
+}
+
+.grade-playlist {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.musica-card {
+  background: #fffdfb;
+  border: 1px solid #efd3dc;
+  border-radius: 18px;
+  padding: 28px 22px;
+  box-shadow: 0 6px 20px #702b3b12;
+  text-align: left;
+  position: relative;
+  transition: 0.3s ease;
+}
+
+.musica-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px #702b3b22;
+}
+
+.numero-musica {
+  display: block;
+  color: #b16b7d;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.musica-card h3 {
+  color: #702b3b;
+  font-family: 'DM Serif Display', serif;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.musica-card p {
+  color: #987780;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.botao-playlist {
+  background: #702b3b;
+  color: #fff9f4;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 22px;
+  font-family: 'Quicksand', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.botao-playlist:hover {
+  background: #542633;
+  transform: translateY(-2px);
+}
+
+.botao-playlist.tocando {
+  background: #b16b7d;
+}
+
+.frase-final-playlist {
+  max-width: 600px;
+  margin: 45px auto 0;
+  color: #87334b;
+  font-family: 'DM Serif Display', serif;
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+/* DETALHES DECORATIVOS DA PLAYLIST */
+
+.playlist .subtitulo::before {
+  content: "♡ ";
+}
+
+.playlist .subtitulo::after {
+  content: " ♡";
+}
+
+.playlist .frase-final-playlist::after {
+  content: "♡";
+  display: block;
+  color: #b16b7d;
+  font-size: 30px;
+  margin-top: 12px;
+}
+
+/* PLAYLIST NO CELULAR */
+
+@media (max-width: 650px) {
+  .playlist h2 {
+    font-size: 29px;
+  }
+
+  .grade-playlist {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .musica-card {
+    padding: 24px 20px;
+  }
+
+  .frase-final-playlist {
+    font-size: 18px;
+  }
+}
+
+/* DATA ESPECIAL DE ANIVERSÁRIO */
+
+.data-aniversario {
+  margin-bottom: 35px;
+  text-align: center;
+}
+
+.data-aniversario .data-legenda {
+  color: #a16b76;
+  font-size: 11px;
+  letter-spacing: 4px;
+  font-weight: 700;
+  margin-bottom: 5px;
+}
+
+.data-aniversario .data-numeros {
+  font-family: 'DM Serif Display', serif;
+  font-size: clamp(75px, 12vw, 115px);
+  font-weight: 400;
+  letter-spacing: 8px;
+  line-height: 1.2;
+  color: #702b3b;
+  text-shadow: 2px 3px 0 #efd3dc;
+}
+
+.data-aniversario .data-frase {
+  color: #a16b76;
+  font-family: 'DM Serif Display', serif;
+  font-size: 19px;
+  font-style: italic;
+  margin-top: 8px;
+}
